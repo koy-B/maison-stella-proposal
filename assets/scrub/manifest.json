@@ -1,5 +1,5 @@
 {
- "frames": 96,
+ "frames": 100,
  "pattern": "{v}/frame-{n}.webp",
  "variants": {
   "d": {
@@ -13,36 +13,37 @@
  },
  "sources": [
   {
-   "file": "360/IMG_3987.MOV",
+   "file": "360/IMG_3988.MOV",
    "from": 0,
    "to": 20,
-   "frames": "1-60"
+   "frames": "1-64"
   },
   {
    "file": "360/IMG_3988.MOV",
-   "from": 22,
-   "to": 33.8,
-   "frames": "61-96"
+   "from": 22.5,
+   "to": 33.9,
+   "frames": "65-100"
   }
  ],
- "junction": "60/61 (cross-faded in scrub.js)",
+ "excluded": "20-22.5 s (palm fronds across the frame)",
+ "junction": "64/65 (cross-faded in scrub.js)",
  "chapters": [
   {
    "start": 1,
-   "fr": "Façade & piscine turquoise",
-   "en": "Façade & turquoise pool"
+   "fr": "Façade rouge & piscine turquoise",
+   "en": "Red façade & turquoise pool"
   },
   {
-   "start": 33,
-   "fr": "Parasols rouges & bar blanc",
-   "en": "Red parasols & the white bar"
+   "start": 17,
+   "fr": "Pergola, parasols rouges & chaises en bois",
+   "en": "Pergola, red parasols & wooden chairs"
   },
   {
-   "start": 77,
-   "fr": "Terrasse sablée & paillotes",
-   "en": "Sandy terrace & paillotes"
+   "start": 65,
+   "fr": "Bar blanc, terrasse sablée & paillotes",
+   "en": "White bar, sandy terrace & paillotes"
   }
  ],
- "processing": "iPhone HLG HDR → SDR BT.709 (zscale + tonemap hable), autorotate portrait, WebP",
+ "processing": "iPhone HLG HDR -> SDR BT.709 (zscale + tonemap hable), autorotate portrait, WebP",
  "bathrooms": "none in footage"
 }

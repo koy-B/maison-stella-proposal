@@ -46,7 +46,7 @@ SKILL.md lus en brut sur GitHub (raw.githubusercontent.com), sans cloner les dé
 - **Emil Kowalski** : easing `cubic-bezier(.23,1,.32,1)`, fondus enchaînés entre les chapitres, lightbox qui apparaît en 320 ms, accordéon FAQ animé, `scale(.97)` à l'appui, effets de survol réservés aux pointeurs fins.
 
 
-## Visites des chambres (décembre 2026)
-- Même principe que la séquence au scroll (canvas + images WebP), piloté par molette, glisser, clavier ou lecture auto, avec prix et réservation toujours visibles.
-- Chargement différé : rien n'est téléchargé avant l'approche de la carte ; la visite complète se charge à l'ouverture, des images clés vers le détail.
-- Accessibilité : dialog modal, curseur de progression natif (type range), étapes cliquables de 44 px minimum, Échap pour fermer, focus rendu au bouton d'origine.
+## Section Réserver (décembre 2026)
+- Les visites vidéo plein écran ont été remplacées par une galerie par chambre : défilement natif avec accroche (scroll-snap), flèches de 48 px, clavier, points et compteur.
+- Chargement différé : seules les deux premières images d'une galerie sont demandées à son approche, puis l'image suivante à chaque avancée.
+- Accessibilité : région « carousel » focalisable, légendes en direct (aria-live), textes FR/EN, tarifs en liste de liens.

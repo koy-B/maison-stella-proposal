@@ -123,7 +123,7 @@
     <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
       <ul>
         <li><a href="#histoire" data-i18n="nav.story">La maison</a></li>
-        <li><a href="#chambres" data-i18n="nav.rooms">Chambres</a></li>
+        <li class="nav-cta"><a href="#reservation" data-i18n="nav.rooms">Réserver</a></li>
         <li><a href="#experiences" data-i18n="nav.exp">Expériences</a></li>
         <li><a href="#avis" data-i18n="nav.reviews">Avis</a></li>
         <li><a href="#acces" data-i18n="nav.access">Accès</a></li>
@@ -132,7 +132,6 @@
     </nav>
     <div class="header-actions">
       <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch to English"><span data-lang-current>FR</span><span class="lang-sep" aria-hidden="true">/</span><span data-lang-other>EN</span></button>
-      <a class="btn btn--primary btn--sm" href="#contact" data-book data-i18n="cta.book">Réserver</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu" data-menu-toggle data-i18n-attr="aria-label:menu.open"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
@@ -153,7 +152,7 @@
     <p class="hero-lede" data-hero-item data-i18n="hero.lede">Cinq chambres, une piscine sous les palmiers et deux rooftops ouverts sur l’Atlantique. À vingt-cinq minutes de l’aéroport de Lomé, on vous accueille comme chez nous.</p>
     <div class="hero-ctas" data-hero-item>
       <a class="btn btn--whatsapp" href="https://wa.me/22871595136?text=Bonjour%20Maison%20Stella%2C%20je%20souhaite%20conna%C3%AEtre%20vos%20disponibilit%C3%A9s." target="_blank" rel="noopener" data-wa-link="hero"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-i18n="cta.whatsapp">Écrire sur WhatsApp</span></a>
-      <a class="btn btn--ghost-light" href="#chambres" data-i18n="cta.rooms">Découvrir les chambres</a>
+      <a class="btn btn--ghost-light" href="#reservation" data-i18n="cta.rooms">Voir les chambres et tarifs</a>
     </div>
   </div>
   <ul class="hero-facts container" aria-label="En bref" data-i18n-attr="aria-label:hero.factsLabel" data-hero-item>
@@ -176,7 +175,7 @@
 </section>
 
 <section class="story" id="story" aria-labelledby="story-title" data-story
-  data-frames="assets/scrub/{v}/frame-{n}.webp" data-frame-count="96" data-frame-pad="4" data-junction="60" data-marks="0,0.337,0.79">
+  data-frames="assets/scrub/{v}/frame-{n}.webp" data-frame-count="100" data-frame-pad="4" data-junction="64" data-marks="0,0.16,0.65">
   <div class="story-stage container">
     <div class="story-copy">
       <h2 id="story-title" class="story-title" data-i18n="story.title">La visite, pas à pas</h2>
@@ -189,25 +188,25 @@
       <ol class="story-chapters">
         <li class="chapter" data-chapter="0">
           <p class="chapter-time" data-i18n="story.c1.time">Côté piscine</p>
-          <h3 class="chapter-title" data-i18n="story.c1.title">Façade &amp; piscine turquoise</h3>
-          <p class="chapter-text" data-i18n="story.c1.text">La maison rouge et blanche se reflète dans la piscine, puis la pelouse mène à la terrasse sous pergola.</p>
+          <h3 class="chapter-title" data-i18n="story.c1.title">Façade rouge &amp; piscine turquoise</h3>
+          <p class="chapter-text" data-i18n="story.c1.text">La maison rouge et blanche se reflète dans l’eau turquoise de la piscine, puis la pelouse s’ouvre sur le jardin.</p>
         </li>
         <li class="chapter" data-chapter="1">
-          <p class="chapter-time" data-i18n="story.c2.time">Sous les parasols</p>
-          <h3 class="chapter-title" data-i18n="story.c2.title">Parasols rouges &amp; bar blanc</h3>
-          <p class="chapter-text" data-i18n="story.c2.text">Chaises en bois sur la pelouse, parasols rouges, puis le bar blanc et ses hauts tabourets.</p>
+          <p class="chapter-time" data-i18n="story.c2.time">Sous la pergola</p>
+          <h3 class="chapter-title" data-i18n="story.c2.title">Pergola, parasols rouges &amp; chaises en bois</h3>
+          <p class="chapter-text" data-i18n="story.c2.text">Une chaise longue blanche sur la pelouse, la terrasse à pergola et ses chaises vertes, puis les grands parasols rouges.</p>
         </li>
         <li class="chapter" data-chapter="2">
           <p class="chapter-time" data-i18n="story.c3.time">Au bout du jardin</p>
-          <h3 class="chapter-title" data-i18n="story.c3.title">Terrasse sablée &amp; paillotes</h3>
-          <p class="chapter-text" data-i18n="story.c3.text">Le sable sous les pieds, des fauteuils aux coussins wax et les paillotes en chaume au bord du jardin.</p>
+          <h3 class="chapter-title" data-i18n="story.c3.title">Bar blanc, terrasse sablée &amp; paillotes</h3>
+          <p class="chapter-text" data-i18n="story.c3.text">Le bar blanc et ses hauts tabourets, le sable sous les pieds, des fauteuils aux coussins wax et les paillotes en chaume.</p>
         </li>
       </ol>
       <div class="story-controls">
         <p class="story-count" aria-hidden="true"><span data-story-count>01</span><span class="story-count-total"> / 03</span></p>
         <div class="story-jumps" role="group" aria-label="Aller à une étape de la visite" data-i18n-attr="aria-label:story.jumpLabel">
           <button type="button" class="story-jump is-active" data-jump="0" data-i18n="story.j1">Piscine</button>
-          <button type="button" class="story-jump" data-jump="1" data-i18n="story.j2">Bar</button>
+          <button type="button" class="story-jump" data-jump="1" data-i18n="story.j2">Parasols</button>
           <button type="button" class="story-jump" data-jump="2" data-i18n="story.j3">Paillotes</button>
         </div>
         <button type="button" class="story-play" data-story-play aria-pressed="false"><svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg><span data-story-play-label data-i18n="story.play">Lecture</span></button>
@@ -226,83 +225,95 @@
   </div>
 </section>
 
-<section class="rooms" id="chambres" aria-labelledby="rooms-title">
+<section class="booking" id="reservation" aria-labelledby="booking-title">
   <div class="container">
     <div class="section-head">
-      <h2 id="rooms-title" class="section-title" data-i18n="rooms.title">Chambres &amp; suites</h2>
-      <p class="section-lede" data-i18n="rooms.lede">Quatre catégories, de la Chambre Confort à la Suite, toutes climatisées. Visitez chacune en vidéo, pièce par pièce, avant de réserver.</p>
+      <h2 id="booking-title" class="section-title" data-i18n="booking.title">Réserver votre chambre</h2>
+      <p class="section-lede" data-i18n="booking.lede">Quatre catégories, toutes climatisées. Parcourez les photos de chaque chambre, de l’intérieur à ses alentours, puis réservez en un message WhatsApp.</p>
     </div>
-    <div class="room-grid">
-      <article class="rcard" data-room="confort" aria-labelledby="room-confort">
-        <button type="button" class="rcard-media" data-visit="confort" aria-label="Visiter la Chambre Confort en vidéo" data-i18n-attr="aria-label:rooms.confort.tour">
-          <img src="assets/images/visite-confort.webp" width="960" height="1200" loading="lazy" decoding="async" alt="Chambre Confort : lit double en bois aux draps blancs, climatiseur et fenêtre à rideaux gris." data-i18n-attr="alt:img.vConfort">
-          <span class="rcard-badge"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="rooms.tourShort">Visite vidéo</span></span>
-        </button>
-        <div class="rcard-body">
+    <nav class="price-strip" aria-label="Tarifs des chambres" data-i18n-attr="aria-label:booking.strip">
+      <ul>
+          <li><a href="#room-confort"><span class="ps-name" data-i18n="rooms.confort.name">Chambre Confort</span><span class="ps-price">41&nbsp;000 <small>FCFA</small></span></a></li>
+          <li><a href="#room-superieure"><span class="ps-name" data-i18n="rooms.superieure.name">Chambre Supérieure</span><span class="ps-price">61&nbsp;000 <small>FCFA</small></span></a></li>
+          <li><a href="#room-deluxe"><span class="ps-name" data-i18n="rooms.deluxe.name">Chambre Deluxe</span><span class="ps-price">75&nbsp;000 <small>FCFA</small></span></a></li>
+          <li><a href="#room-suite"><span class="ps-name" data-i18n="rooms.suite.name">Suite</span><span class="ps-price">130&nbsp;000 <small>FCFA</small></span></a></li>
+          </ul>
+    </nav>
+    <div class="room-list">
+      <article class="broom" id="room-confort" aria-labelledby="bn-confort">
+        <div class="rgal" data-gal="confort" role="region" aria-roledescription="carousel" aria-label="Photos de la Chambre Confort" data-i18n-attr="aria-label:booking.gal.confort" tabindex="0">
+          <div class="rgal-track" data-track></div>
+          <button type="button" class="rgal-btn rgal-prev" data-prev aria-label="Photo précédente"><svg class="icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+          <button type="button" class="rgal-btn rgal-next" data-next aria-label="Photo suivante"><svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+          <div class="rgal-dots" data-dots aria-hidden="true"></div>
+        </div>
+        <div class="rgal-meta"><p class="rgal-kind" data-kind aria-hidden="true"></p><p class="rgal-count" data-count aria-live="polite"></p></div>
+        <p class="rgal-cap" data-cap></p>
+        <div class="broom-body">
           <p class="rcard-tier">I</p>
-          <h3 id="room-confort" class="rcard-name" data-i18n="rooms.confort.name">Chambre Confort</h3>
-          <p class="rcard-desc" data-i18n="rooms.confort.desc">Lit double en bois, coin fauteuil sous une tenture en wax, climatisation et TV murale.</p>
+          <h3 id="bn-confort" class="broom-name" data-i18n="rooms.confort.name">Chambre Confort</h3>
+          <p class="room-desc" data-i18n="rooms.confort.desc">Lit double en bois, coin fauteuil sous une tenture en wax, climatisation et TV murale.</p>
           <p class="rate"><span class="rate-amount">41&nbsp;000</span><span class="rate-cur">FCFA</span><span class="rate-per" data-i18n="rooms.perNight">/ nuit</span></p>
           <p class="rate-note" data-i18n="rooms.confort.eur">environ 63&nbsp;€</p>
-          <div class="rcard-actions">
-            <button class="btn btn--outline" type="button" data-visit="confort"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="rooms.tour">Visiter la chambre</span></button>
-            <button class="btn btn--primary" type="button" data-open-booking="confort" data-i18n="rooms.bookShort">Réserver</button>
-          </div>
+          <button class="btn btn--primary btn--lg" type="button" data-open-booking="confort" data-i18n="rooms.book">Réserver cette chambre</button>
         </div>
       </article>
-      <article class="rcard" data-room="superieure" aria-labelledby="room-superieure">
-        <button type="button" class="rcard-media" data-visit="superieure" aria-label="Visiter la Chambre Supérieure en vidéo" data-i18n-attr="aria-label:rooms.superieure.tour">
-          <img src="assets/images/visite-superieure.webp" width="960" height="1200" loading="lazy" decoding="async" alt="Chambre Supérieure : grand lit en bois, banc rouge sculpté et rideaux devant une fenêtre lumineuse." data-i18n-attr="alt:img.vSuperieure">
-          <span class="rcard-badge"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="rooms.tourShort">Visite vidéo</span></span>
-        </button>
-        <div class="rcard-body">
+      <article class="broom" id="room-superieure" aria-labelledby="bn-superieure">
+        <div class="rgal" data-gal="superieure" role="region" aria-roledescription="carousel" aria-label="Photos de la Chambre Supérieure" data-i18n-attr="aria-label:booking.gal.superieure" tabindex="0">
+          <div class="rgal-track" data-track></div>
+          <button type="button" class="rgal-btn rgal-prev" data-prev aria-label="Photo précédente"><svg class="icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+          <button type="button" class="rgal-btn rgal-next" data-next aria-label="Photo suivante"><svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+          <div class="rgal-dots" data-dots aria-hidden="true"></div>
+        </div>
+        <div class="rgal-meta"><p class="rgal-kind" data-kind aria-hidden="true"></p><p class="rgal-count" data-count aria-live="polite"></p></div>
+        <p class="rgal-cap" data-cap></p>
+        <div class="broom-body">
           <p class="rcard-tier">II</p>
-          <h3 id="room-superieure" class="rcard-name" data-i18n="rooms.superieure.name">Chambre Supérieure</h3>
-          <p class="rcard-desc" data-i18n="rooms.superieure.desc">Grand lit, fauteuil rouge et accès à une terrasse couverte qui regarde les palmiers.</p>
+          <h3 id="bn-superieure" class="broom-name" data-i18n="rooms.superieure.name">Chambre Supérieure</h3>
+          <p class="room-desc" data-i18n="rooms.superieure.desc">Grand lit, fauteuil rouge et accès à une terrasse couverte qui regarde les palmiers.</p>
           <p class="rate"><span class="rate-amount">61&nbsp;000</span><span class="rate-cur">FCFA</span><span class="rate-per" data-i18n="rooms.perNight">/ nuit</span></p>
           <p class="rate-note" data-i18n="rooms.superieure.eur">environ 93&nbsp;€</p>
-          <div class="rcard-actions">
-            <button class="btn btn--outline" type="button" data-visit="superieure"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="rooms.tour">Visiter la chambre</span></button>
-            <button class="btn btn--primary" type="button" data-open-booking="superieure" data-i18n="rooms.bookShort">Réserver</button>
-          </div>
+          <button class="btn btn--primary btn--lg" type="button" data-open-booking="superieure" data-i18n="rooms.book">Réserver cette chambre</button>
         </div>
       </article>
-      <article class="rcard" data-room="deluxe" aria-labelledby="room-deluxe">
-        <button type="button" class="rcard-media" data-visit="deluxe" aria-label="Visiter la Chambre Deluxe en vidéo" data-i18n-attr="aria-label:rooms.deluxe.tour">
-          <img src="assets/images/visite-deluxe.webp" width="960" height="1200" loading="lazy" decoding="async" alt="Chambre Deluxe : grand lit en bois aux coussins wax verts, chevet et rideaux gris." data-i18n-attr="alt:img.vDeluxe">
-          <span class="rcard-badge"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="rooms.tourShort">Visite vidéo</span></span>
-        </button>
-        <div class="rcard-body">
+      <article class="broom" id="room-deluxe" aria-labelledby="bn-deluxe">
+        <div class="rgal" data-gal="deluxe" role="region" aria-roledescription="carousel" aria-label="Photos de la Chambre Deluxe" data-i18n-attr="aria-label:booking.gal.deluxe" tabindex="0">
+          <div class="rgal-track" data-track></div>
+          <button type="button" class="rgal-btn rgal-prev" data-prev aria-label="Photo précédente"><svg class="icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+          <button type="button" class="rgal-btn rgal-next" data-next aria-label="Photo suivante"><svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+          <div class="rgal-dots" data-dots aria-hidden="true"></div>
+        </div>
+        <div class="rgal-meta"><p class="rgal-kind" data-kind aria-hidden="true"></p><p class="rgal-count" data-count aria-live="polite"></p></div>
+        <p class="rgal-cap" data-cap></p>
+        <div class="broom-body">
           <p class="rcard-tier">III</p>
-          <h3 id="room-deluxe" class="rcard-name" data-i18n="rooms.deluxe.name">Chambre Deluxe</h3>
-          <p class="rcard-desc" data-i18n="rooms.deluxe.desc">Une grande pièce claire&nbsp;: grand lit, coin salon avec deux fauteuils et larges fenêtres sur le jardin.</p>
+          <h3 id="bn-deluxe" class="broom-name" data-i18n="rooms.deluxe.name">Chambre Deluxe</h3>
+          <p class="room-desc" data-i18n="rooms.deluxe.desc">Une grande pièce claire&nbsp;: grand lit, coin salon avec deux fauteuils et larges fenêtres sur le jardin.</p>
           <p class="rate"><span class="rate-amount">75&nbsp;000</span><span class="rate-cur">FCFA</span><span class="rate-per" data-i18n="rooms.perNight">/ nuit</span></p>
           <p class="rate-note" data-i18n="rooms.deluxe.eur">environ 114&nbsp;€</p>
-          <div class="rcard-actions">
-            <button class="btn btn--outline" type="button" data-visit="deluxe"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="rooms.tour">Visiter la chambre</span></button>
-            <button class="btn btn--primary" type="button" data-open-booking="deluxe" data-i18n="rooms.bookShort">Réserver</button>
-          </div>
+          <button class="btn btn--primary btn--lg" type="button" data-open-booking="deluxe" data-i18n="rooms.book">Réserver cette chambre</button>
         </div>
       </article>
-      <article class="rcard rcard--suite" data-room="suite" aria-labelledby="room-suite">
-        <button type="button" class="rcard-media" data-visit="suite" aria-label="Visiter la Suite en vidéo" data-i18n-attr="aria-label:rooms.suite.tour">
-          <img src="assets/images/visite-suite.webp" width="960" height="1200" loading="lazy" decoding="async" alt="Séjour de la Suite : canapé d’angle gris aux coussins colorés, table basse en verre et tapis persan." data-i18n-attr="alt:img.vSuite">
-          <span class="rcard-badge"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="rooms.tourShort">Visite vidéo</span></span>
-        </button>
-        <div class="rcard-body">
+      <article class="broom" id="room-suite" aria-labelledby="bn-suite">
+        <div class="rgal" data-gal="suite" role="region" aria-roledescription="carousel" aria-label="Photos de la Suite" data-i18n-attr="aria-label:booking.gal.suite" tabindex="0">
+          <div class="rgal-track" data-track></div>
+          <button type="button" class="rgal-btn rgal-prev" data-prev aria-label="Photo précédente"><svg class="icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+          <button type="button" class="rgal-btn rgal-next" data-next aria-label="Photo suivante"><svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+          <div class="rgal-dots" data-dots aria-hidden="true"></div>
+        </div>
+        <div class="rgal-meta"><p class="rgal-kind" data-kind aria-hidden="true"></p><p class="rgal-count" data-count aria-live="polite"></p></div>
+        <p class="rgal-cap" data-cap></p>
+        <div class="broom-body">
           <p class="rcard-tier">IV</p>
-          <h3 id="room-suite" class="rcard-name" data-i18n="rooms.suite.name">Suite</h3>
-          <p class="rcard-desc" data-i18n="rooms.suite.desc">Un vrai appartement&nbsp;: vaste séjour, chambre séparée et grande terrasse à colonnades avec vue sur la piscine.</p>
+          <h3 id="bn-suite" class="broom-name" data-i18n="rooms.suite.name">Suite</h3>
+          <p class="room-desc" data-i18n="rooms.suite.desc">Un vrai appartement&nbsp;: vaste séjour, chambre séparée et grande terrasse à colonnades avec vue sur la piscine.</p>
           <p class="rate"><span class="rate-amount">130&nbsp;000</span><span class="rate-cur">FCFA</span><span class="rate-per" data-i18n="rooms.perNight">/ nuit</span></p>
           <p class="rate-note" data-i18n="rooms.suite.eur">environ 198&nbsp;€</p>
-          <div class="rcard-actions">
-            <button class="btn btn--outline" type="button" data-visit="suite"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="rooms.tour">Visiter la chambre</span></button>
-            <button class="btn btn--primary" type="button" data-open-booking="suite" data-i18n="rooms.bookShort">Réserver</button>
-          </div>
+          <button class="btn btn--primary btn--lg" type="button" data-open-booking="suite" data-i18n="rooms.book">Réserver cette chambre</button>
         </div>
       </article>
     </div>
-    <p class="fine-print" data-i18n="rooms.note">Tarifs par nuit communiqués par Maison Stella, en francs CFA&nbsp;; l’équivalent en euros est indicatif. Chaque visite a été filmée sur place, à l’iPhone. Arrivée à partir de 14&nbsp;h, départ jusqu’à 12&nbsp;h.</p>
+    <p class="fine-print" data-i18n="rooms.note">Tarifs par nuit communiqués par Maison Stella, en francs CFA&nbsp;; l’équivalent en euros est indicatif. Les photos sont tirées de vidéos filmées sur place. Arrivée à partir de 14&nbsp;h, départ jusqu’à 12&nbsp;h.</p>
   </div>
 </section>
 
@@ -620,36 +631,6 @@
   </form>
 </dialog>
 
-<dialog class="visit" id="visit" aria-label="Visite de la chambre">
-  <div class="visit-stage" data-visit-stage>
-    <canvas class="visit-bg" data-visit-bg aria-hidden="true"></canvas>
-    <div class="visit-frame" data-visit-frame>
-      <canvas class="visit-canvas" data-visit-canvas aria-hidden="true"></canvas>
-      <p class="visit-loader" data-visit-loader aria-hidden="true"><span>0</span>&nbsp;%</p>
-    </div>
-  </div>
-  <div class="visit-top">
-    <p class="visit-eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="visit.eyebrow">Visite filmée sur place</span></p>
-    <button type="button" class="lb-btn visit-close" data-visit-close aria-label="Fermer la visite" data-i18n-attr="aria-label:visit.close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
-  </div>
-  <aside class="visit-panel">
-    <p class="visit-chapter" data-visit-chapter aria-live="polite"></p>
-    <h2 class="visit-name" data-visit-name></h2>
-    <p class="visit-rate"><span class="visit-amount" data-visit-price></span><span class="visit-cur">FCFA</span><span class="visit-per" data-i18n="rooms.perNight">/ nuit</span></p>
-    <p class="visit-eur" data-visit-eur></p>
-    <div class="visit-chips" data-visit-chips role="group" aria-label="Étapes de la visite" data-i18n-attr="aria-label:visit.steps"></div>
-    <div class="visit-progress">
-      <span class="visit-track" aria-hidden="true"><span class="visit-bar" data-visit-bar></span></span>
-      <input class="visit-range" type="range" min="0" max="1000" step="1" value="0" data-visit-range aria-label="Avancer dans la visite" data-i18n-attr="aria-label:visit.range">
-    </div>
-    <div class="visit-actions">
-      <button type="button" class="story-play visit-play" data-visit-play aria-pressed="false"><svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg><span data-visit-play-label>Lecture</span></button>
-      <button type="button" class="btn btn--primary btn--lg visit-book" data-visit-book data-i18n="rooms.book">Réserver cette chambre</button>
-    </div>
-    <p class="visit-hint" data-i18n="visit.hint">Faites défiler ou glissez pour avancer dans la pièce.</p>
-  </aside>
-</dialog>
-
 <dialog class="lightbox" id="lightbox" aria-label="Photos de Maison Stella" data-i18n-attr="aria-label:lb.label">
   <div class="lb-inner">
     <figure class="lb-figure">
@@ -667,6 +648,6 @@
 <script src="js/i18n.js" defer></script>
 <script src="js/scrub.js" defer></script>
 <script src="js/main.js" defer></script>
-<script src="js/visit.js" defer></script>
+<script src="js/booking.js" defer></script>
 </body>
 </html>
