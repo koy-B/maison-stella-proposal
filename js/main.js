@@ -116,15 +116,18 @@
     if (!v) return "";
     try { return new Date(v + "T12:00:00").toLocaleDateString(i18n.lang === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return v; }
   }
-  function roomLabel(v) {
-    var map = { deluxe: "rooms.deluxe.name", balcon: "rooms.balcony.name", standard: "rooms.standard.name", any: "form.roomAny" };
-    return i18n.text(map[v] || "form.roomAny");
-  }
+  var PRICES = { confort: 41000, superieure: 61000, deluxe: 75000, suite: 130000 };
+  function fmtFcfa(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, i18n.lang === "en" ? "," : "\u00a0"); }
+  function roomLabel(v) { return PRICES[v] ? i18n.text("rooms." + v + ".opt") : i18n.text("form.roomAny"); }
   function waUrl(text) { return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
   function buildMessage(d) {
     var t = i18n.t, lines = [t("wa.hello")];
     if (d.room) lines.push(t("wa.room") + " : " + roomLabel(d.room));
     if (d.arrival) lines.push(t("wa.dates") + " : " + fmtDate(d.arrival) + " " + t("wa.to") + " " + fmtDate(d.departure));
+    if (d.room && PRICES[d.room] && d.arrival && d.departure > d.arrival) {
+      var nn = nightsBetween(d.arrival, d.departure);
+      lines.push(t("wa.total") + " : " + fmtFcfa(PRICES[d.room] * nn) + " FCFA (" + nn + " " + t(nn > 1 ? "nights.many" : "nights.one") + ")");
+    }
     if (d.guests) lines.push(t("wa.guests") + " : " + d.guests);
     if (d.name) lines.push(t("wa.name") + " : " + d.name);
     var contactBits = [d.email, d.phone].filter(Boolean).join(" / ");
@@ -206,16 +209,19 @@
     if (bd.arrival.value && bd.departure.value && bd.departure.value > bd.arrival.value) {
       var n = nightsBetween(bd.arrival.value, bd.departure.value);
       summary.textContent = i18n.t("summary").replace("{n}", n).replace("{nights}", i18n.t(n > 1 ? "nights.many" : "nights.one")).replace("{g}", bd.guests.value).replace("{room}", roomLabel(bd.room.value));
+      if (PRICES[bd.room.value]) summary.textContent += " " + i18n.t("summary.total").replace("{t}", fmtFcfa(PRICES[bd.room.value] * n));
     } else summary.textContent = "";
   }
   ["change", "input"].forEach(function (ev) { bform.addEventListener(ev, updateSummary); });
+  function openBooking(room, from) {
+    opener = from || null;
+    bd.room.value = PRICES[room] ? room : "any";
+    updateSummary();
+    if (typeof dialog.showModal === "function") dialog.showModal(); else document.getElementById("contact").scrollIntoView();
+  }
+  window.MSBooking = { open: openBooking };
   document.querySelectorAll("[data-open-booking]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      opener = btn;
-      bd.room.value = btn.getAttribute("data-open-booking") || "any";
-      updateSummary();
-      if (typeof dialog.showModal === "function") dialog.showModal(); else document.getElementById("contact").scrollIntoView();
-    });
+    btn.addEventListener("click", function () { openBooking(btn.getAttribute("data-open-booking") || "any", btn); });
   });
   dialog.addEventListener("close", function () { if (opener) opener.focus(); });
   dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
@@ -233,25 +239,7 @@
   });
   i18n.onChange(updateSummary);
 
-  /* ---------- Lightbox (rooms + gallery) ---------- */
-  var ROOM_SETS = {
-    deluxe: [
-      ["chambre-deluxe.webp", 1400, 935, "Grande chambre claire au sol carrelé avec un grand lit en bois, un fauteuil beige et deux fenêtres.", "Large bright room with tiled floor, a big wooden bed, a beige armchair and two windows."],
-      ["chambre-deluxe-lit.webp", 1400, 935, "Lit double en bois aux draps blancs et coussins gris, avec table de chevet en bois.", "Wooden double bed with white sheets and grey cushions, with a wooden bedside table."]
-    ],
-    balcon: [
-      ["chambre-balcon.webp", 1200, 801, "Chambre avec lit en bois aux draps blancs, fauteuil rouge et tenture murale en tissu wax coloré.", "Room with a wooden bed and white sheets, a red armchair and a colourful wax-print wall hanging."],
-      ["balcon-fauteuils.webp", 1200, 675, "Balcon couvert avec deux fauteuils rouges au coucher du soleil, garde-corps en verre et palmiers au loin.", "Covered balcony with two red armchairs at sunset, a glass railing and palm trees in the distance."],
-      ["couloir-balcon.webp", 960, 1280, "Porte en bois ouverte sur un couloir carrelé menant à un balcon avec fauteuil rouge, plante en pot et palmier.", "Wooden door opening onto a tiled corridor leading to a balcony with a red armchair, a potted plant and a palm tree."]
-    ],
-    standard: [
-      ["chambre-standard-refuge.webp", 1200, 675, "Chambre « Le Refuge » avec lit blanc, télévision murale, armoire en bois sombre et fauteuil rouge.", "“Le Refuge” room with a white bed, wall-mounted TV, dark wooden wardrobe and red armchair."],
-      ["refuge-armoire.webp", 1200, 675, "Chambre « Le Refuge » avec grande armoire en bois, télévision murale et porte vitrée, sol en béton ciré gris.", "“Le Refuge” room with a large wooden wardrobe, wall-mounted TV and frosted glass door, grey polished-concrete floor."],
-      ["refuge-vue-porte.webp", 1200, 675, "Chambre « Le Refuge » vue depuis la porte en bois : lit, fauteuil rouge, petite table et porte vitrée.", "“Le Refuge” seen from the wooden door: bed, red armchair, small table and glass door."],
-      ["refuge-salle-de-bain.webp", 1200, 675, "Salle de bain carrelée de blanc avec vasque à poser sur plan noir, grand miroir et petite fenêtre.", "White-tiled bathroom with a vessel basin on a black counter, a large mirror and a small window."],
-      ["refuge-douche.webp", 1200, 675, "Douche à l’italienne carrelée en gris foncé avec serviette suspendue et petite fenêtre.", "Walk-in shower tiled in dark grey, with a hanging towel and a small window."]
-    ]
-  };
+  /* ---------- Lightbox (gallery) ---------- */
   var lbDialog = document.getElementById("lightbox");
   var lbImg = lbDialog.querySelector("[data-lb-img]");
   var lbCap = lbDialog.querySelector("[data-lb-cap]");
@@ -263,10 +251,6 @@
       var img = btn.querySelector("img"), cap = btn.querySelector(".mag-cap");
       return { src: img.getAttribute("src"), w: img.width || img.getAttribute("width"), h: img.getAttribute("height"), alt: img.alt, cap: cap ? cap.textContent : img.alt };
     });
-  }
-  function roomSet(key) {
-    var en = i18n.lang === "en";
-    return (ROOM_SETS[key] || []).map(function (r) { return { src: "assets/images/" + r[0], w: r[1], h: r[2], alt: en ? r[4] : r[3], cap: en ? r[4] : r[3] }; });
   }
   function lbShow(i) {
     if (!lbSet.length) return;
@@ -293,7 +277,6 @@
     btn.addEventListener("click", function () {
       var key = btn.getAttribute("data-lb");
       if (key === "gallery") lbOpen(gallerySet(), parseInt(btn.getAttribute("data-lb-index"), 10) || 0, btn);
-      else lbOpen(roomSet(key), 0, btn);
     });
   });
   lbDialog.querySelector("[data-lb-prev]").addEventListener("click", function () { lbShow(lbIndex - 1); });

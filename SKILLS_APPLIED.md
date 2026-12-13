@@ -36,7 +36,7 @@ SKILL.md lus en brut sur GitHub (raw.githubusercontent.com), sans cloner les dé
 - `fetchpriority="high"` sur l'image du hero, `loading="lazy"` sous la ligne de flottaison, `preconnect` vers les CDN. L'état de la langue est reflété dans l'URL (`?lang=en`).
 
 ## Séquence au scroll avec les vraies images
-- La vidéo TikTok est carrée (576×576). Plutôt que de l'étirer en 16:9, on l'affiche dans un canvas 1:1 en écran partagé, limité à 560 px : le rendu reste proche du 1:1 natif, sans flou.
+- Les vidéos iPhone sont verticales (9:16). Sur ordinateur, la séquence d'accueil s'affiche dans un cadre portrait à côté du texte ; sur téléphone, elle occupe tout l'écran avec le texte en surimpression. Les visites de chambres utilisent le même moteur de séquence d'images, en plein écran.
 - Une seule timeline scrubbée synchronise les images, les trois chapitres et le rail de progression. Plus de filtre coloré ni de zoom, pour garder la vidéo nette.
 
 ## Passe « élévation » : taste-skill, hallmark, unslop, Emil Kowalski
@@ -44,3 +44,9 @@ SKILL.md lus en brut sur GitHub (raw.githubusercontent.com), sans cloner les dé
 - **hallmark** : `overflow-x: clip` sur html et body. Pistes de grille en `minmax(0, 1fr)`. Pas de sur-titres en capitales, pas de carte dans une carte, `:focus-visible` partout. Toutes les animations ont une variante reduced-motion.
 - **unslop** : les cartes blanches encadrées sont remplacées par une mise en page éditoriale (filets fins, prix Deluxe en grand Cormorant). Interface discrète : une seule couleur d'accent, avec l'or palmier réservé aux détails.
 - **Emil Kowalski** : easing `cubic-bezier(.23,1,.32,1)`, fondus enchaînés entre les chapitres, lightbox qui apparaît en 320 ms, accordéon FAQ animé, `scale(.97)` à l'appui, effets de survol réservés aux pointeurs fins.
+
+
+## Visites des chambres (décembre 2026)
+- Même principe que la séquence au scroll (canvas + images WebP), piloté par molette, glisser, clavier ou lecture auto, avec prix et réservation toujours visibles.
+- Chargement différé : rien n'est téléchargé avant l'approche de la carte ; la visite complète se charge à l'ouverture, des images clés vers le détail.
+- Accessibilité : dialog modal, curseur de progression natif (type range), étapes cliquables de 44 px minimum, Échap pour fermer, focus rendu au bouton d'origine.

@@ -1,14 +1,14 @@
 /* Maison Stella — canvas frame-sequence scroll-scrub (GSAP + ScrollTrigger).
-   Real footage: 60 square 576×576 frames from Maison Stella's TikTok (@maisonstellalome).
-   Drop-in: replace assets/scrub/frame-0001.webp … frame-NNNN.webp and update assets/scrub/manifest.json
-   (or the data-frames / data-frame-count attributes on .story). */
+   Real footage: 96 portrait frames from two iPhone walks through the garden (360/IMG_3987 + IMG_3988),
+   HDR tone-mapped to SDR. assets/scrub/d/ (640×1138) for desktop, assets/scrub/m/ (540×960) for phones.
+   Frames load only when the section approaches; the clip join (data-junction) is cross-faded. */
 (function () {
   "use strict";
 
   function pad(n, w) { var s = String(n); while (s.length < w) s = "0" + s; return s; }
 
   function framesFromAttributes(section) {
-    var pattern = section.getAttribute("data-frames");
+    var pattern = section.getAttribute("data-frames").replace("{v}", window.innerWidth < 860 ? "m" : "d");
     var count = parseInt(section.getAttribute("data-frame-count"), 10) || 0;
     var w = parseInt(section.getAttribute("data-frame-pad"), 10) || 4;
     var list = [];
@@ -17,7 +17,7 @@
   }
 
   function loadManifest(section) {
-    var url = section.getAttribute("data-manifest");
+    var url = null;
     var fallback = framesFromAttributes(section);
     // fetch() is unavailable on file:// — the data attributes keep the page working when opened directly.
     if (!url || !/^https?:/.test(window.location.protocol) || !window.fetch) return Promise.resolve(fallback);
@@ -60,6 +60,7 @@
     }
 
     var images = [], loaded = [], loadedCount = 0, state = { frame: 0 }, lastDrawn = -1, size = { w: 0, h: 0 };
+    var J = parseInt(section.getAttribute("data-junction"), 10) || 0;
 
     // Backing store = CSS size × DPR (capped at 2), so the 576×576 source is drawn ~1:1 with no CSS scaling.
     function resize() {
@@ -81,15 +82,28 @@
       return -1;
     }
 
+    function paint(img, alpha) {
+      var iw = img.naturalWidth, ih = img.naturalHeight;
+      var scale = Math.max(size.w / iw, size.h / ih), dw = iw * scale, dh = ih * scale;
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(img, (size.w - dw) / 2, (size.h - dh) / 2, dw, dh);
+      ctx.globalAlpha = 1;
+    }
     function draw() {
       if (!images.length || !size.w) return;
-      var idx = nearestLoaded(Math.round(state.frame));
+      var f = state.frame;
+      // Across the join between the two clips, dissolve instead of jumping.
+      if (J && f > J - 2.5 && f < J + 0.5 && loaded[J - 1] && loaded[J]) {
+        var a = Math.min(1, Math.max(0, (f - (J - 2.5)) / 3)), key = "x" + Math.round(a * 24);
+        if (key === lastDrawn) return;
+        paint(images[J - 1], 1); paint(images[J], a);
+        lastDrawn = key; section.classList.add("has-frame");
+        return;
+      }
+      var idx = nearestLoaded(Math.round(f));
       if (idx < 0 || idx === lastDrawn) return;
-      var img = images[idx], iw = img.naturalWidth, ih = img.naturalHeight;
-      var scale = Math.max(size.w / iw, size.h / ih);
-      var dw = iw * scale, dh = ih * scale;
-      ctx.drawImage(img, (size.w - dw) / 2, (size.h - dh) / 2, dw, dh);
-      lastDrawn = idx;
+      paint(images[idx], 1);
+      lastDrawn = idx; section.classList.add("has-frame");
     }
 
     function preload(list) {
@@ -123,13 +137,18 @@
 
     loadManifest(section).then(function (list) {
       if (!list.length) { makeStatic(section); return; }
-      preload(list);
+      var started = false;
+      function start() { if (started) return; started = true; preload(list); }
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { start(); io.disconnect(); } }, { rootMargin: "75% 0px" });
+        io.observe(section);
+      } else start();
       resize();
       window.addEventListener("resize", debounce(resize, 120), { passive: true });
 
       var last = list.length - 1;
-      // Chapter boundaries follow the footage: pool/façade → palms & paillote → garden & colonnade.
-      var marks = [0, 0.42, 0.75];
+      // Chapter boundaries follow the footage: pool & façade → parasols & bar → sandy terrace & paillotes.
+      var marks = (section.getAttribute("data-marks") || "0,0.42,0.75").split(",").map(Number);
       gsap.set(chapters, { autoAlpha: 0, y: 18 });
       gsap.set(chapters[0], { autoAlpha: 1, y: 0 });
 
@@ -138,7 +157,7 @@
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: "+=260%",
+          end: "+=320%",
           scrub: 1,
           pin: true,
           anticipatePin: 1,
@@ -151,7 +170,7 @@
         }
       });
 
-      tl.to(state, { frame: last, snap: "frame", duration: 1, onUpdate: draw }, 0)
+      tl.to(state, { frame: last, duration: 1, onUpdate: draw }, 0)
         .to(fill, { scaleY: 1, duration: 1 }, 0);
 
       // Overlapping cross-fades: the outgoing chapter starts leaving as the next one arrives.
@@ -168,7 +187,7 @@
         btn.addEventListener("click", function () { stop(); window.scrollTo({ top: yFor(+btn.getAttribute("data-jump")), behavior: "smooth" }); });
       });
       var playing = false, lastT = 0;
-      var DURATION = 16; // seconds for a full pass
+      var DURATION = 22; // seconds for a full pass
       function tick(t) {
         if (!playing) return;
         var dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0; lastT = t;
