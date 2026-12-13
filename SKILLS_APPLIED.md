@@ -50,3 +50,9 @@ SKILL.md lus en brut sur GitHub (raw.githubusercontent.com), sans cloner les dé
 - Les visites vidéo plein écran ont été remplacées par une galerie par chambre : défilement natif avec accroche (scroll-snap), flèches de 48 px, clavier, points et compteur.
 - Chargement différé : seules les deux premières images d'une galerie sont demandées à son approche, puis l'image suivante à chaque avancée.
 - Accessibilité : région « carousel » focalisable, légendes en direct (aria-live), textes FR/EN, tarifs en liste de liens.
+
+## v5 — visites façon Street View
+- Visionneuse sans dépendance (Pointer Events + Web Animations API) : seuls transform, opacity et filter sont animés ; reduced-motion coupe le glissement d'inertie et réduit la transition à 1 ms.
+- Cibles tactiles ≥ 44 px (flèches au sol 80×56, points 44×44, onglets 44 px de haut) ; `touch-action: pan-y` pour que le défilement vertical de la page reste possible sur mobile.
+- La molette ne déplace dans la visite qu'une fois celle-ci activée (clic, focus) ou en plein écran, pour ne jamais piéger le défilement de la page.
+- Chargement paresseux par chambre (IntersectionObserver, marge 300 px) puis préchargement du point suivant ; ~1,5 Mo de panoramas au total pour les 18 points.
