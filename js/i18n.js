@@ -52,7 +52,7 @@
     "story.c3.time": "At the end of the garden", "story.c3.title": "White bar, sandy terrace &amp; paillotes", "story.c3.text": "The white bar and its tall stools, sand underfoot, armchairs with wax-print cushions and thatched paillotes.",
     "rooms.title": "Rooms &amp; suites",
     "booking.title": "Book your room",
-    "booking.lede": "Four categories, all air-conditioned. Walk through each room as in Google Street View: drag to look around, tap the floor arrows to move. Rooms with a balcony have their own balcony walk.",
+    "booking.lede": "Four categories, all air-conditioned. Scroll the page: it walks you through each room, viewpoint after viewpoint. Rooms with a balcony have a second part, the balcony.",
     "booking.strip": "Room rates",
 
     "rooms.perNight": "/ night", "rooms.confort.name": "Confort room", "rooms.confort.opt": "Confort room — 41,000 FCFA / night", "rooms.confort.eur": "about €63", "rooms.confort.desc": "A wooden double bed, an armchair corner beneath a wax-print hanging, air conditioning and a wall-mounted TV.",

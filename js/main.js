@@ -7,7 +7,12 @@
   var hasGsap = !!(gsap && ScrollTrigger);
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+  if (hasGsap) {
+    gsap.registerPlugin(ScrollTrigger);
+    // html has scroll-behavior: smooth, which makes the refresh's jump-to-top asynchronous and the pins mis-measured when the page is scrolled (resize, language switch): switch it off while measuring.
+    ScrollTrigger.addEventListener("refreshInit", function () { document.documentElement.style.scrollBehavior = "auto"; });
+    ScrollTrigger.addEventListener("refresh", function () { document.documentElement.style.scrollBehavior = ""; });
+  }
 
   /* ---------- Story scroll-scrub ---------- */
   var story = document.querySelector("[data-story]");
@@ -17,7 +22,7 @@
   /* ---------- Header: transparent → solid, dark over dark sections ---------- */
   var header = document.querySelector("[data-header]");
   var hero = document.querySelector(".hero");
-  var darkSections = Array.prototype.slice.call(document.querySelectorAll(".story, .experiences, .contact, .site-footer"));
+  var darkSections = Array.prototype.slice.call(document.querySelectorAll(".story, .rs, .experiences, .contact, .site-footer"));
   var mobileBar = document.querySelector("[data-mobile-bar]");
   var contact = document.querySelector("#contact");
   var storyEl = document.querySelector("#story");
@@ -42,6 +47,7 @@
         // The pinned tour has its own controls at the bottom of the screen: keep the bar out of its way.
         var s = storyEl ? storyEl.getBoundingClientRect() : null;
         var inStory = s && s.top < window.innerHeight * 0.75 && s.bottom > window.innerHeight * 0.25;
+        if (!inStory) { var rl = document.querySelector(".rs-list"); if (rl) { var rr = rl.getBoundingClientRect(); inStory = rr.top < window.innerHeight * 0.75 && rr.bottom > window.innerHeight * 0.25; } }
         mobileBar.classList.toggle("is-visible", y > window.innerHeight * 0.6 && !inContact && !inStory);
       }
     });

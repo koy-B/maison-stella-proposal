@@ -229,7 +229,7 @@
   <div class="container">
     <div class="section-head">
       <h2 id="booking-title" class="section-title" data-i18n="booking.title">Réserver votre chambre</h2>
-      <p class="section-lede" data-i18n="booking.lede">Quatre catégories, toutes climatisées. Promenez-vous dans chaque chambre comme dans Google Street View : glissez pour regarder autour, touchez les flèches au sol pour avancer. Les chambres avec balcon ont leur propre visite côté balcon.</p>
+      <p class="section-lede" data-i18n="booking.lede">Quatre catégories, toutes climatisées. Faites défiler la page : elle vous fait avancer dans chaque chambre, point de vue après point de vue. Les chambres avec balcon ont une seconde partie, le balcon.</p>
     </div>
     <nav class="price-strip" aria-label="Tarifs des chambres" data-i18n-attr="aria-label:booking.strip">
       <ul>
@@ -239,52 +239,74 @@
           <li><a href="#room-suite"><span class="ps-name" data-i18n="rooms.suite.name">Suite</span><span class="ps-price">130&nbsp;000 <small>FCFA</small></span></a></li>
           </ul>
     </nav>
-    <div class="room-list">
-      <article class="broom" id="room-confort" aria-labelledby="bn-confort">
-        <div class="walk" data-walk="confort"></div>
-        <div class="broom-body">
-          <p class="rcard-tier">I</p>
-          <h3 id="bn-confort" class="broom-name" data-i18n="rooms.confort.name">Chambre Confort</h3>
-          <p class="room-desc" data-i18n="rooms.confort.desc">Lit double en bois, coin fauteuil sous une tenture en wax, climatisation et TV murale.</p>
-          <p class="rate"><span class="rate-amount">41&nbsp;000</span><span class="rate-cur">FCFA</span><span class="rate-per" data-i18n="rooms.perNight">/ nuit</span></p>
-          <p class="rate-note" data-i18n="rooms.confort.eur">environ 63&nbsp;€</p>
-          <button class="btn btn--primary btn--lg" type="button" data-open-booking="confort" data-i18n="rooms.book">Réserver cette chambre</button>
-        </div>
-      </article>
-      <article class="broom" id="room-superieure" aria-labelledby="bn-superieure">
-        <div class="walk" data-walk="superieure"></div>
-        <div class="broom-body">
-          <p class="rcard-tier">II</p>
-          <h3 id="bn-superieure" class="broom-name" data-i18n="rooms.superieure.name">Chambre Supérieure</h3>
-          <p class="room-desc" data-i18n="rooms.superieure.desc">Grand lit, fauteuil rouge et accès à une terrasse couverte qui regarde les palmiers.</p>
-          <p class="rate"><span class="rate-amount">61&nbsp;000</span><span class="rate-cur">FCFA</span><span class="rate-per" data-i18n="rooms.perNight">/ nuit</span></p>
-          <p class="rate-note" data-i18n="rooms.superieure.eur">environ 93&nbsp;€</p>
-          <button class="btn btn--primary btn--lg" type="button" data-open-booking="superieure" data-i18n="rooms.book">Réserver cette chambre</button>
-        </div>
-      </article>
-      <article class="broom" id="room-deluxe" aria-labelledby="bn-deluxe">
-        <div class="walk" data-walk="deluxe"></div>
-        <div class="broom-body">
-          <p class="rcard-tier">III</p>
-          <h3 id="bn-deluxe" class="broom-name" data-i18n="rooms.deluxe.name">Chambre Deluxe</h3>
-          <p class="room-desc" data-i18n="rooms.deluxe.desc">Une grande pièce claire&nbsp;: grand lit, coin salon avec deux fauteuils et larges fenêtres sur le jardin.</p>
-          <p class="rate"><span class="rate-amount">75&nbsp;000</span><span class="rate-cur">FCFA</span><span class="rate-per" data-i18n="rooms.perNight">/ nuit</span></p>
-          <p class="rate-note" data-i18n="rooms.deluxe.eur">environ 114&nbsp;€</p>
-          <button class="btn btn--primary btn--lg" type="button" data-open-booking="deluxe" data-i18n="rooms.book">Réserver cette chambre</button>
-        </div>
-      </article>
-      <article class="broom" id="room-suite" aria-labelledby="bn-suite">
-        <div class="walk" data-walk="suite"></div>
-        <div class="broom-body">
-          <p class="rcard-tier">IV</p>
-          <h3 id="bn-suite" class="broom-name" data-i18n="rooms.suite.name">Suite</h3>
-          <p class="room-desc" data-i18n="rooms.suite.desc">Un vrai appartement&nbsp;: vaste séjour, chambre séparée et grande terrasse à colonnades avec vue sur la piscine.</p>
-          <p class="rate"><span class="rate-amount">130&nbsp;000</span><span class="rate-cur">FCFA</span><span class="rate-per" data-i18n="rooms.perNight">/ nuit</span></p>
-          <p class="rate-note" data-i18n="rooms.suite.eur">environ 198&nbsp;€</p>
-          <button class="btn btn--primary btn--lg" type="button" data-open-booking="suite" data-i18n="rooms.book">Réserver cette chambre</button>
-        </div>
-      </article>
+  </div>
+  <div class="rs-list">
+<section class="rs" id="room-confort" data-rs="confort" aria-labelledby="bn-confort">
+  <div class="rs-stage container">
+    <div class="rs-copy">
+      <p class="rcard-tier">I</p>
+      <h3 id="bn-confort" class="rs-name" data-i18n="rooms.confort.name">Chambre Confort</h3>
+      <p class="room-desc rs-desc" data-i18n="rooms.confort.desc">Lit double en bois, coin fauteuil sous une tenture en wax, climatisation et TV murale.</p>
+      <p class="rate"><span class="rate-amount">41&nbsp;000</span><span class="rate-cur">FCFA</span><span class="rate-per" data-i18n="rooms.perNight">/ nuit</span></p>
+      <p class="rate-note" data-i18n="rooms.confort.eur">environ 63&nbsp;€</p>
+      
+      <div class="rs-now"><p class="rs-pos" data-rs-pos></p><div class="rs-cap" data-rs-cap><p class="rs-title" data-rs-title></p></div></div>
+      <div class="rs-controls"><div class="rs-track" data-rs-track role="group"></div><p class="rs-count" data-rs-count aria-hidden="true"></p></div>
+      <button class="btn btn--primary btn--lg rs-cta" type="button" data-open-booking="confort" data-i18n="rooms.book">Réserver cette chambre</button>
     </div>
+    <figure class="rs-frame"><div class="rs-view" data-rs-view><p class="rs-banner" data-rs-banner aria-hidden="true"></p></div></figure>
+  </div>
+</section>
+<section class="rs rs--balcony" id="room-superieure" data-rs="superieure" aria-labelledby="bn-superieure">
+  <div class="rs-stage container">
+    <div class="rs-copy">
+      <p class="rcard-tier">II</p>
+      <h3 id="bn-superieure" class="rs-name" data-i18n="rooms.superieure.name">Chambre Supérieure</h3>
+      <p class="room-desc rs-desc" data-i18n="rooms.superieure.desc">Grand lit, fauteuil rouge et accès à une terrasse couverte qui regarde les palmiers.</p>
+      <p class="rate"><span class="rate-amount">61&nbsp;000</span><span class="rate-cur">FCFA</span><span class="rate-per" data-i18n="rooms.perNight">/ nuit</span></p>
+      <p class="rate-note" data-i18n="rooms.superieure.eur">environ 93&nbsp;€</p>
+      <div class="rs-tabs" data-rs-tabs role="group"></div>
+      <div class="rs-now"><p class="rs-pos" data-rs-pos></p><div class="rs-cap" data-rs-cap><p class="rs-title" data-rs-title></p></div></div>
+      <div class="rs-controls"><div class="rs-track" data-rs-track role="group"></div><p class="rs-count" data-rs-count aria-hidden="true"></p></div>
+      <button class="btn btn--primary btn--lg rs-cta" type="button" data-open-booking="superieure" data-i18n="rooms.book">Réserver cette chambre</button>
+    </div>
+    <figure class="rs-frame"><div class="rs-view" data-rs-view><p class="rs-banner" data-rs-banner aria-hidden="true"></p></div></figure>
+  </div>
+</section>
+<section class="rs" id="room-deluxe" data-rs="deluxe" aria-labelledby="bn-deluxe">
+  <div class="rs-stage container">
+    <div class="rs-copy">
+      <p class="rcard-tier">III</p>
+      <h3 id="bn-deluxe" class="rs-name" data-i18n="rooms.deluxe.name">Chambre Deluxe</h3>
+      <p class="room-desc rs-desc" data-i18n="rooms.deluxe.desc">Une grande pièce claire&nbsp;: grand lit, coin salon avec deux fauteuils et larges fenêtres sur le jardin.</p>
+      <p class="rate"><span class="rate-amount">75&nbsp;000</span><span class="rate-cur">FCFA</span><span class="rate-per" data-i18n="rooms.perNight">/ nuit</span></p>
+      <p class="rate-note" data-i18n="rooms.deluxe.eur">environ 114&nbsp;€</p>
+      
+      <div class="rs-now"><p class="rs-pos" data-rs-pos></p><div class="rs-cap" data-rs-cap><p class="rs-title" data-rs-title></p></div></div>
+      <div class="rs-controls"><div class="rs-track" data-rs-track role="group"></div><p class="rs-count" data-rs-count aria-hidden="true"></p></div>
+      <button class="btn btn--primary btn--lg rs-cta" type="button" data-open-booking="deluxe" data-i18n="rooms.book">Réserver cette chambre</button>
+    </div>
+    <figure class="rs-frame"><div class="rs-view" data-rs-view><p class="rs-banner" data-rs-banner aria-hidden="true"></p></div></figure>
+  </div>
+</section>
+<section class="rs rs--balcony" id="room-suite" data-rs="suite" aria-labelledby="bn-suite">
+  <div class="rs-stage container">
+    <div class="rs-copy">
+      <p class="rcard-tier">IV</p>
+      <h3 id="bn-suite" class="rs-name" data-i18n="rooms.suite.name">Suite</h3>
+      <p class="room-desc rs-desc" data-i18n="rooms.suite.desc">Un vrai appartement&nbsp;: vaste séjour, chambre séparée et grande terrasse à colonnades avec vue sur la piscine.</p>
+      <p class="rate"><span class="rate-amount">130&nbsp;000</span><span class="rate-cur">FCFA</span><span class="rate-per" data-i18n="rooms.perNight">/ nuit</span></p>
+      <p class="rate-note" data-i18n="rooms.suite.eur">environ 198&nbsp;€</p>
+      <div class="rs-tabs" data-rs-tabs role="group"></div>
+      <div class="rs-now"><p class="rs-pos" data-rs-pos></p><div class="rs-cap" data-rs-cap><p class="rs-title" data-rs-title></p></div></div>
+      <div class="rs-controls"><div class="rs-track" data-rs-track role="group"></div><p class="rs-count" data-rs-count aria-hidden="true"></p></div>
+      <button class="btn btn--primary btn--lg rs-cta" type="button" data-open-booking="suite" data-i18n="rooms.book">Réserver cette chambre</button>
+    </div>
+    <figure class="rs-frame"><div class="rs-view" data-rs-view><p class="rs-banner" data-rs-banner aria-hidden="true"></p></div></figure>
+  </div>
+</section>
+  </div>
+  <div class="container">
     <p class="fine-print" data-i18n="rooms.note">Tarifs par nuit communiqués par Maison Stella, en francs CFA&nbsp;; l’équivalent en euros est indicatif. Les visites sont assemblées à partir de vidéos filmées sur place. Arrivée à partir de 14&nbsp;h, départ jusqu’à 12&nbsp;h.</p>
   </div>
 </section>
@@ -620,6 +642,6 @@
 <script src="js/i18n.js" defer></script>
 <script src="js/scrub.js" defer></script>
 <script src="js/main.js" defer></script>
-<script src="js/walk.js" defer></script>
+<script src="js/roomscrub.js" defer></script>
 </body>
 </html>

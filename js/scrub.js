@@ -161,6 +161,7 @@
           scrub: 1,
           pin: true,
           anticipatePin: 1,
+          
           refreshPriority: 10,
           invalidateOnRefresh: true,
           onUpdate: function (self) {
